@@ -47,6 +47,9 @@ from superset.utils.network import is_safe_host
 
 logger = logging.getLogger(__name__)
 
+# Socket timeout (in seconds) for downloading dataset data from a remote URI.
+DATA_URI_DOWNLOAD_TIMEOUT = 60
+
 
 class _ValidatingRedirectHandler(HTTPRedirectHandler):
     """Re-validates the redirect target URL before following any HTTP redirect.
@@ -343,7 +346,11 @@ def load_data(data_uri: str, dataset: SqlaTable, database: Database) -> None:
     validate_data_uri(data_uri)
     logger.info("Downloading data from %s", data_uri)
     opener = request.build_opener(_ValidatingRedirectHandler)
-    data = opener.open(data_uri)  # pylint: disable=consider-using-with  # noqa: S310
+    # A missing timeout means the socket can block forever when the remote host
+    # is unreachable or stalls, wedging the dataset import indefinitely.
+    data = opener.open(  # pylint: disable=consider-using-with  # noqa: S310
+        data_uri, timeout=DATA_URI_DOWNLOAD_TIMEOUT
+    )
     if data_uri.endswith(".gz"):
         data = gzip.open(data)
     df = pd.read_csv(data, encoding="utf-8")
