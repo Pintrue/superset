@@ -27,7 +27,7 @@ from flask import current_app
 logger = logging.getLogger(__name__)
 
 # Hostnames that indicate a development/local environment
-LOCAL_HOSTNAMES = {"localhost", "127.0.0.1", "0.0.0.0"}  # noqa: S104
+LOCAL_HOSTNAMES = {"localhost", "127.0.0.1", "0.0.0.0"}  # nosec B104  # noqa: S104
 
 
 def _is_local_url(url: str) -> bool:
