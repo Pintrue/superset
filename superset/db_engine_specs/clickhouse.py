@@ -402,8 +402,8 @@ class ClickHouseConnectEngineSpec(BasicParametersMixin, ClickHouseEngineSpec):
             return cls._function_names
         try:
             names = database.get_df(
-                "SELECT name FROM system.functions UNION ALL "  # noqa: S608
-                + "SELECT name FROM system.table_functions LIMIT 10000"
+                "SELECT name FROM system.functions UNION ALL "  # nosec B608  # noqa: S608
+                + "SELECT name FROM system.table_functions LIMIT 10000"  # nosec B608
             )["name"].tolist()
             cls._function_names = names
             return names

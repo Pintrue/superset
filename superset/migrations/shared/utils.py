@@ -131,7 +131,7 @@ def assign_uuids(
         if isinstance(bind.dialect, dialect):
             op.execute(
                 text(
-                    f"UPDATE {dialect().identifier_preparer.quote(table_name)} SET uuid = {sql}"  # noqa: S608, E501
+                    f"UPDATE {dialect().identifier_preparer.quote(table_name)} SET uuid = {sql}"  # nosec B608  # noqa: S608, E501
                 )
             )
             print(f"Done. Assigned {count} uuids in {time.time() - start_time:.3f}s.\n")

@@ -1133,7 +1133,7 @@ class BigQueryEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-met
         SELECT table_name
         FROM {information_schema}
         WHERE table_type = 'MATERIALIZED VIEW'
-        """  # noqa: S608
+        """  # nosec B608  # noqa: S608
 
         materialized_views = set()
         try:
@@ -1173,7 +1173,7 @@ class BigQueryEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-met
         SELECT table_name
         FROM {information_schema}
         WHERE table_type = 'VIEW'
-        """  # noqa: S608
+        """  # nosec B608  # noqa: S608
 
         views = set()
         try:

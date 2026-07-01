@@ -148,7 +148,7 @@ def open_sql_lab_with_context(
                 else:
                     table_reference = request.dataset_in_context
 
-                context_comment += f"\nSELECT * FROM {table_reference} LIMIT 100;"
+                context_comment += f"\nSELECT * FROM {table_reference} LIMIT 100;"  # nosec B608
                 params["sql"] = context_comment
 
         # Construct SQL Lab URL with full base URL

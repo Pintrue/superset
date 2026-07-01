@@ -429,7 +429,7 @@ class GSheetsEngineSpec(ShillelaghEngineSpec):
 
             try:
                 url = url.replace('"', '""')
-                results = conn.execute(text(f'SELECT * FROM "{url}" LIMIT 1'))  # noqa: S608
+                results = conn.execute(text(f'SELECT * FROM "{url}" LIMIT 1'))  # nosec B608  # noqa: S608
                 results.fetchall()
             except Exception:  # pylint: disable=broad-except
                 errors.append(
