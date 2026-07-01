@@ -288,7 +288,7 @@ def get_valid_foreign_key(column: Column) -> Any:
     foreign_key = list(column.foreign_keys)[0]
     table_name, column_name = foreign_key.target_fullname.split(".", 1)
     return db.engine.execute(
-        text(f"SELECT {column_name} FROM {table_name} LIMIT 1")  # noqa: S608
+        text(f"SELECT {column_name} FROM {table_name} LIMIT 1")  # nosec B608  # noqa: S608
     ).scalar()
 
 

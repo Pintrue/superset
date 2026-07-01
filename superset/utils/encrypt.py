@@ -302,7 +302,7 @@ class SecretsMigrator:
         table_name: str,
     ) -> Row:
         cols = ",".join(pk_columns + column_names)
-        return conn.execute(text(f"SELECT {cols} FROM {table_name}"))  # noqa: S608
+        return conn.execute(text(f"SELECT {cols} FROM {table_name}"))  # nosec B608  # noqa: S608
 
     def _target_type(self, encrypted_type: EncryptedType) -> EncryptedType:
         """The EncryptedType to re-encrypt a value *into*.
@@ -511,7 +511,7 @@ class SecretsMigrator:
         pk_bind = {f"_pk_{pk}": row._mapping[pk] for pk in pk_columns}
         conn.execute(
             text(
-                f"UPDATE {table_name} SET {set_cols} WHERE {where_clause}"  # noqa: S608
+                f"UPDATE {table_name} SET {set_cols} WHERE {where_clause}"  # nosec B608  # noqa: S608
             ),
             {**pk_bind, **re_encrypted_columns},
         )

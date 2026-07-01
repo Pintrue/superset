@@ -116,7 +116,7 @@ class DatetimeFormatDetector:
                 # predicate forces engines like ClickHouse to scan the entire
                 # table even with LIMIT, triggering max_rows_to_read errors.
                 # S608: false positive - using dialect's identifier preparer
-                sql = f"SELECT {column_name_quoted} FROM {full_table}"  # noqa: S608
+                sql = f"SELECT {column_name_quoted} FROM {full_table}"  # nosec B608  # noqa: S608
 
             # Apply database-specific LIMIT using apply_limit_to_sql
             # This handles different SQL dialects (LIMIT, TOP, FETCH FIRST, etc.)

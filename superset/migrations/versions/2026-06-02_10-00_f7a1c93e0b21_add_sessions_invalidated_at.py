@@ -82,7 +82,7 @@ def _dedupe_user_attributes():
     bind = op.get_bind()
     columns = ", ".join(("id", "user_id", *MERGE_COLUMNS))
     rows = bind.execute(
-        sa.text(f"SELECT {columns} FROM {TABLE} ORDER BY id")  # noqa: S608
+        sa.text(f"SELECT {columns} FROM {TABLE} ORDER BY id")  # nosec B608  # noqa: S608
     ).fetchall()
 
     by_user: dict[int, list] = {}
@@ -110,12 +110,12 @@ def _dedupe_user_attributes():
             assignments = ", ".join(f"{col} = :{col}" for col in updates)
             bind.execute(
                 sa.text(
-                    f"UPDATE {TABLE} SET {assignments} WHERE id = :id"  # noqa: S608
+                    f"UPDATE {TABLE} SET {assignments} WHERE id = :id"  # nosec B608  # noqa: S608
                 ),
                 {**updates, "id": keeper["id"]},
             )
         bind.execute(
-            sa.text(f"DELETE FROM {TABLE} WHERE id = :id"),  # noqa: S608
+            sa.text(f"DELETE FROM {TABLE} WHERE id = :id"),  # nosec B608  # noqa: S608
             [{"id": dup["id"]} for dup in duplicates],
         )
 
@@ -147,7 +147,7 @@ def _backfill_disabled_users():
     existing = {
         row._mapping["user_id"]
         for row in bind.execute(
-            sa.text(f"SELECT user_id FROM {TABLE}")  # noqa: S608
+            sa.text(f"SELECT user_id FROM {TABLE}")  # nosec B608  # noqa: S608
         ).fetchall()
     }
 
@@ -155,7 +155,7 @@ def _backfill_disabled_users():
         if user_id in existing:
             bind.execute(
                 sa.text(
-                    f"UPDATE {TABLE} SET {COLUMN} = :now, changed_on = :now "  # noqa: S608, E501
+                    f"UPDATE {TABLE} SET {COLUMN} = :now, changed_on = :now "  # nosec B608  # noqa: S608, E501
                     f"WHERE user_id = :user_id AND {COLUMN} IS NULL"
                 ),
                 {"now": now, "user_id": user_id},
@@ -163,7 +163,7 @@ def _backfill_disabled_users():
         else:
             bind.execute(
                 sa.text(
-                    f"INSERT INTO {TABLE} (user_id, {COLUMN}, created_on, changed_on) "  # noqa: S608, E501
+                    f"INSERT INTO {TABLE} (user_id, {COLUMN}, created_on, changed_on) "  # nosec B608  # noqa: S608, E501
                     "VALUES (:user_id, :now, :now, :now)"
                 ),
                 {"now": now, "user_id": user_id},

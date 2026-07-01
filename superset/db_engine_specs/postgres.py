@@ -869,7 +869,7 @@ WHERE datistemplate = false;
 
         try:
             cursor.execute(
-                "SELECT pg_terminate_backend(pid) "  # noqa: S608
+                "SELECT pg_terminate_backend(pid) "  # nosec B608  # noqa: S608
                 "FROM pg_stat_activity "
                 f"WHERE pid='{cancel_query_id}'"
             )
