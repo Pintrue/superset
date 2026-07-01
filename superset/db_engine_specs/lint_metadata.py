@@ -94,6 +94,7 @@ _pypi_cache: dict[str, bool] = {}
 def check_pypi_package(package_name: str, timeout: float = 5.0) -> bool:
     """Check if a package exists on PyPI."""
     import urllib.error
+    import urllib.parse
     import urllib.request
 
     # Strip version specifiers and extras
@@ -104,11 +105,13 @@ def check_pypi_package(package_name: str, timeout: float = 5.0) -> bool:
         return _pypi_cache[base_name]
 
     url = f"https://pypi.org/pypi/{base_name}/json"
+    if urllib.parse.urlparse(url).scheme not in ("http", "https"):
+        return False
     try:
         req = urllib.request.Request(  # noqa: S310
             url, headers={"User-Agent": "superset-lint/1.0"}
         )
-        with urllib.request.urlopen(req, timeout=timeout) as response:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as response:  # nosec B310  # noqa: S310
             exists = response.status == 200
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
         exists = False
