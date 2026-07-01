@@ -91,7 +91,7 @@ def get_default_instructions(
     _unsure_guidance = _SNIPPET_UNSURE_GUIDANCE if _show else ""
     _connect_guidance = _SNIPPET_CONNECT_GUIDANCE if _show else ""
 
-    instructions = f"""
+    instructions = """
 You are connected to the {branding} MCP (Model Context Protocol) service.
 This service provides programmatic access to {branding} dashboards, charts, datasets,
 SQL Lab, and instance metadata via a comprehensive set of tools.
@@ -423,8 +423,8 @@ Input format:
 - Tool request parameters accept structured objects (dicts/JSON)
 - FastMCP 3.1+ handles Pydantic BaseModel parameters natively
 
-{_feature_availability}Permission Awareness:
-{_instance_info_role_bullet}- ALWAYS check the user's roles BEFORE suggesting write operations (creating datasets,
+{feature_availability}Permission Awareness:
+{instance_info_role_bullet}- ALWAYS check the user's roles BEFORE suggesting write operations (creating datasets,
   charts, or dashboards). SQL execution is a separate permission — see execute_sql below.
 - Write tools (generate_chart, generate_dashboard, update_chart, duplicate_dashboard,
   create_dataset, create_virtual_dataset, save_sql_query, add_chart_to_existing_dashboard,
@@ -461,7 +461,14 @@ Input format:
   1. Explain that they may not have access to the requested resources
   2. Suggest they ask a workspace admin to grant them access or share content with them
   3. Offer to help with what they CAN do (e.g., viewing dashboards they have access to)
-{_accessible_menus_bullet}{_unsure_guidance}{_connect_guidance}"""
+{accessible_menus_bullet}{unsure_guidance}{connect_guidance}""".format(  # nosec B608
+        branding=branding,
+        feature_availability=_feature_availability,
+        instance_info_role_bullet=_instance_info_role_bullet,
+        accessible_menus_bullet=_accessible_menus_bullet,
+        unsure_guidance=_unsure_guidance,
+        connect_guidance=_connect_guidance,
+    )
     if not _disabled:
         return instructions
 

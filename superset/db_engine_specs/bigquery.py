@@ -1129,11 +1129,7 @@ class BigQueryEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-met
 
         catalog = database.get_default_catalog()
         information_schema = cls._information_schema_ref(schema, catalog)
-        query = f"""
-        SELECT table_name
-        FROM {information_schema}
-        WHERE table_type = 'MATERIALIZED VIEW'
-        """  # noqa: S608
+        query = f"SELECT table_name FROM {information_schema} WHERE table_type = 'MATERIALIZED VIEW'"  # nosec B608 # noqa: S608
 
         materialized_views = set()
         try:
@@ -1169,11 +1165,7 @@ class BigQueryEngineSpec(BaseEngineSpec):  # pylint: disable=too-many-public-met
 
         catalog = database.get_default_catalog()
         information_schema = cls._information_schema_ref(schema, catalog)
-        query = f"""
-        SELECT table_name
-        FROM {information_schema}
-        WHERE table_type = 'VIEW'
-        """  # noqa: S608
+        query = f"SELECT table_name FROM {information_schema} WHERE table_type = 'VIEW'"  # nosec B608 # noqa: S608
 
         views = set()
         try:

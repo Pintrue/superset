@@ -517,7 +517,7 @@ class PrestoBaseEngineSpec(BaseEngineSpec, metaclass=ABCMeta):
                 if table.schema
                 else system_table_name
             )
-            partition_select_clause = f"SELECT * FROM {full_table_name}"  # noqa: S608
+            partition_select_clause = f"SELECT * FROM {full_table_name}"  # nosec B608 # noqa: S608
 
         sql = dedent(
             f"""\
