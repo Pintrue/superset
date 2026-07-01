@@ -21,7 +21,7 @@ import logging
 import traceback
 from http.client import HTTPResponse
 from typing import cast, TYPE_CHECKING
-from urllib import request
+from urllib import parse, request
 from uuid import UUID, uuid4
 
 from celery.utils.log import get_task_logger
@@ -127,10 +127,12 @@ def fetch_csrf_token(
     :returns: A map of headers, including the session cookie and csrf token
     """
     url = get_url_path("SecurityRestApi.csrf_token")
+    if parse.urlparse(url).scheme not in ("http", "https"):
+        raise ValueError(f"Invalid URL scheme: {url}")
     logger.info("Fetching %s", url)
     req = request.Request(url, headers=headers, method="GET")  # noqa: S310
     response: HTTPResponse
-    with request.urlopen(req, timeout=600) as response:  # noqa: S310
+    with request.urlopen(req, timeout=600) as response:  # nosec B310  # noqa: S310
         body = response.read().decode("utf-8")
         session_cookie: str | None = None
         cookie_headers = response.headers.get_all("set-cookie")
